@@ -1,0 +1,3617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Image Complexity Index Generator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#07111f;
+    --bg2:#0d1b2f;
+    --card:#102039;
+    --card2:#142943;
+    --border:rgba(255,255,255,.09);
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --cyan:#22d3ee;
+    --blue:#3b82f6;
+    --purple:#8b5cf6;
+    --green:#22c55e;
+    --yellow:#facc15;
+    --orange:#fb923c;
+    --red:#ef4444;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    color:var(--text);
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(34,211,238,.13),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(139,92,246,.15),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            var(--bg),
+            var(--bg2)
+        );
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    padding:18px 5%;
+
+    background:rgba(7,17,31,.88);
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid var(--border);
+}
+
+.header-inner{
+    max-width:1450px;
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.logo{
+    width:50px;
+    height:50px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:15px;
+
+    font-size:25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--cyan),
+            var(--blue),
+            var(--purple)
+        );
+}
+
+.brand h1{
+    font-size:20px;
+}
+
+.brand p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:4px;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    padding:9px 14px;
+
+    border-radius:30px;
+
+    color:#86efac;
+
+    background:rgba(34,197,94,.08);
+
+    border:1px solid rgba(34,197,94,.18);
+
+    font-size:12px;
+}
+
+.status-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 12px var(--green);
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    width:90%;
+    max-width:1450px;
+    margin:35px auto 70px;
+}
+
+.hero{
+    margin-bottom:30px;
+}
+
+.hero h2{
+    font-size:42px;
+    line-height:1.12;
+
+    max-width:900px;
+
+    background:
+        linear-gradient(
+            90deg,
+            white,
+            #67e8f9,
+            #a78bfa
+        );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    color:transparent;
+}
+
+.hero p{
+    margin-top:15px;
+    max-width:850px;
+
+    color:var(--muted);
+
+    line-height:1.7;
+}
+
+/* ================= UPLOAD ================= */
+
+.upload-layout{
+    display:grid;
+    grid-template-columns:1.5fr .8fr;
+    gap:20px;
+}
+
+.upload-box{
+    min-height:270px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:35px;
+
+    border:2px dashed rgba(34,211,238,.35);
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(34,211,238,.07),
+            rgba(139,92,246,.06)
+        );
+
+    transition:.25s;
+}
+
+.upload-box.drag{
+    border-color:var(--cyan);
+    background:rgba(34,211,238,.12);
+    transform:scale(1.01);
+}
+
+.upload-icon{
+    width:70px;
+    height:70px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:20px;
+
+    font-size:35px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(34,211,238,.18),
+            rgba(139,92,246,.18)
+        );
+
+    margin-bottom:18px;
+}
+
+.upload-box h3{
+    font-size:21px;
+    margin-bottom:8px;
+}
+
+.upload-box p{
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+#fileInput{
+    display:none;
+}
+
+.choose-btn{
+    cursor:pointer;
+
+    padding:13px 22px;
+
+    border-radius:12px;
+
+    font-weight:bold;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--cyan),
+            var(--blue)
+        );
+
+    box-shadow:
+        0 10px 25px rgba(34,211,238,.15);
+}
+
+.info-column{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.info-card{
+    flex:1;
+
+    padding:20px;
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    background:rgba(16,32,57,.85);
+}
+
+.info-card span{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.info-card strong{
+    display:block;
+
+    font-size:25px;
+
+    margin-top:8px;
+}
+
+/* ================= BUTTONS ================= */
+
+.controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+
+    margin:20px 0;
+}
+
+button{
+    font-family:inherit;
+}
+
+.btn{
+    border:none;
+    cursor:pointer;
+
+    padding:12px 19px;
+
+    border-radius:11px;
+
+    color:white;
+
+    font-weight:bold;
+
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-1px);
+}
+
+.primary{
+    background:
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--purple)
+        );
+}
+
+.secondary{
+    background:#1d3452;
+}
+
+.danger{
+    background:rgba(239,68,68,.12);
+    color:#fca5a5;
+}
+
+/* ================= SECTION ================= */
+
+.section{
+    margin-top:35px;
+}
+
+.section-header{
+    margin-bottom:15px;
+}
+
+.section-header h3{
+    font-size:23px;
+}
+
+.section-header p{
+    margin-top:5px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* ================= STATISTICS ================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:15px;
+}
+
+.stat{
+    padding:20px;
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    background:rgba(16,32,57,.85);
+}
+
+.stat .icon{
+    font-size:22px;
+    margin-bottom:12px;
+}
+
+.stat span{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.stat h3{
+    font-size:29px;
+    margin-top:5px;
+}
+
+/* ================= IMAGE GRID ================= */
+
+.image-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fill,minmax(250px,1fr));
+
+    gap:18px;
+}
+
+.image-card{
+    overflow:hidden;
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20,41,67,.96),
+            rgba(11,28,49,.96)
+        );
+
+    transition:.25s;
+}
+
+.image-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(34,211,238,.25);
+}
+
+.preview{
+    height:190px;
+
+    position:relative;
+
+    background:#020817;
+}
+
+.preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.rank{
+    position:absolute;
+    top:10px;
+    left:10px;
+
+    padding:7px 10px;
+
+    border-radius:8px;
+
+    background:rgba(0,0,0,.65);
+
+    font-size:12px;
+    font-weight:bold;
+}
+
+.remove{
+    position:absolute;
+    top:10px;
+    right:10px;
+
+    width:30px;
+    height:30px;
+
+    border:none;
+    border-radius:50%;
+
+    background:rgba(0,0,0,.7);
+
+    color:white;
+
+    cursor:pointer;
+}
+
+.card-body{
+    padding:16px;
+}
+
+.filename{
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+
+    font-weight:bold;
+
+    margin-bottom:13px;
+}
+
+.card-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.ici{
+    font-size:30px;
+    font-weight:900;
+}
+
+.ici-small{
+    color:var(--muted);
+    font-size:10px;
+}
+
+.badge{
+    padding:7px 10px;
+    border-radius:20px;
+
+    font-size:11px;
+    font-weight:bold;
+}
+
+.low{
+    color:#86efac;
+    background:rgba(34,197,94,.12);
+}
+
+.medium{
+    color:#fde68a;
+    background:rgba(250,204,21,.12);
+}
+
+.high{
+    color:#fdba74;
+    background:rgba(251,146,60,.12);
+}
+
+.pending{
+    color:#94a3b8;
+    background:#1d3452;
+}
+
+.analyzing{
+    color:#67e8f9;
+    background:rgba(34,211,238,.10);
+}
+
+/* ================= ANALYSIS ================= */
+
+.analysis-grid{
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:20px;
+}
+
+.panel{
+    padding:22px;
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    background:rgba(16,32,57,.88);
+}
+
+.panel h3{
+    margin-bottom:18px;
+}
+
+.selected-image{
+    height:320px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#020817;
+
+    border-radius:15px;
+
+    overflow:hidden;
+}
+
+.selected-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.selected-name{
+    margin-top:15px;
+
+    font-weight:bold;
+    font-size:17px;
+}
+
+.selected-description{
+    margin-top:5px;
+
+    color:var(--muted);
+
+    font-size:13px;
+}
+
+/* ================= ICI CIRCLE ================= */
+
+.ici-center{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.circle{
+    width:180px;
+    height:180px;
+
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:
+        conic-gradient(
+            var(--cyan) 0deg,
+            var(--blue) 0deg,
+            #223650 0deg
+        );
+
+    position:relative;
+}
+
+.circle::before{
+    content:"";
+
+    position:absolute;
+
+    width:135px;
+    height:135px;
+
+    border-radius:50%;
+
+    background:#102039;
+}
+
+.circle-content{
+    position:relative;
+    z-index:2;
+}
+
+.circle-score{
+    font-size:38px;
+    font-weight:900;
+}
+
+.circle-label{
+    color:var(--muted);
+    font-size:10px;
+    margin-top:3px;
+}
+
+.selected-level{
+    margin-top:12px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* ================= FEATURES ================= */
+
+.feature{
+    margin:18px 0;
+}
+
+.feature-head{
+    display:flex;
+    justify-content:space-between;
+
+    margin-bottom:7px;
+
+    font-size:13px;
+}
+
+.feature-head span:last-child{
+    color:var(--cyan);
+    font-weight:bold;
+}
+
+.track{
+    height:9px;
+
+    background:#223650;
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+
+    width:0;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan),
+            var(--blue),
+            var(--purple)
+        );
+
+    transition:width .7s ease;
+}
+
+/* ================= TABLE ================= */
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,
+td{
+    padding:14px 11px;
+
+    border-bottom:1px solid var(--border);
+
+    text-align:left;
+}
+
+th{
+    color:#cbd5e1;
+
+    font-size:11px;
+
+    text-transform:uppercase;
+}
+
+td{
+    font-size:13px;
+}
+
+tbody tr:hover{
+    background:rgba(34,211,238,.04);
+}
+
+/* ================= CHART ================= */
+
+.chart{
+    height:350px;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    gap:18px;
+
+    overflow-x:auto;
+
+    padding:20px;
+}
+
+.chart-item{
+    min-width:65px;
+
+    height:100%;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:flex-end;
+    align-items:center;
+
+    gap:7px;
+}
+
+.chart-value{
+    font-size:11px;
+    font-weight:bold;
+}
+
+.chart-bar{
+    width:45px;
+
+    min-height:3px;
+
+    border-radius:8px 8px 3px 3px;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--cyan),
+            var(--blue),
+            var(--purple)
+        );
+}
+
+.chart-name{
+    width:65px;
+
+    text-align:center;
+
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+
+    color:var(--muted);
+
+    font-size:10px;
+}
+
+/* ================= EMPTY ================= */
+
+.empty{
+    grid-column:1/-1;
+
+    padding:50px 20px;
+
+    text-align:center;
+
+    border:1px dashed var(--border);
+
+    border-radius:20px;
+
+    color:var(--muted);
+}
+
+.empty-icon{
+    font-size:45px;
+    margin-bottom:12px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+
+    padding:28px;
+
+    border-top:1px solid var(--border);
+
+    color:var(--muted);
+
+    font-size:12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1050px){
+
+    .upload-layout,
+    .analysis-grid{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px){
+
+    .hero h2{
+        font-size:30px;
+    }
+
+    .container{
+        width:94%;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .header-inner{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="header-inner">
+
+<div class="brand">
+
+<div class="logo">
+    ◈
+</div>
+
+<div>
+
+<h1>
+    Image Complexity Index
+</h1>
+
+<p>
+    Digital Image Complexity Assessment
+</p>
+
+</div>
+
+</div>
+
+<div class="status">
+
+<span class="status-dot"></span>
+
+Computer Vision Engine Ready
+
+</div>
+
+</div>
+
+</header>
+
+
+<main class="container">
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<h2>
+    Measure Image Complexity.
+    <br>
+    Compare. Rank. Analyze.
+</h2>
+
+<p>
+    Upload multiple digital images and calculate their
+    Image Complexity Index using entropy, edge density,
+    texture complexity, contour complexity and color diversity.
+    The system automatically ranks images from the most
+    visually complex to the least complex.
+</p>
+
+</section>
+
+
+<!-- ================= UPLOAD ================= -->
+
+<section class="upload-layout">
+
+<div
+    class="upload-box"
+    id="dropZone"
+>
+
+<div class="upload-icon">
+    ↑
+</div>
+
+<h3>
+    Upload Images
+</h3>
+
+<p>
+    Drag and drop multiple images here.
+    Analysis starts automatically.
+</p>
+
+<input
+    type="file"
+    id="fileInput"
+    accept="image/*"
+    multiple
+>
+
+<label
+    for="fileInput"
+    class="choose-btn"
+>
+    + Choose Images
+</label>
+
+</div>
+
+
+<div class="info-column">
+
+<div class="info-card">
+
+<span>
+    Images Loaded
+</span>
+
+<strong id="imageCount">
+    0
+</strong>
+
+</div>
+
+<div class="info-card">
+
+<span>
+    Analysis Status
+</span>
+
+<strong id="analysisStatus">
+    Ready
+</strong>
+
+</div>
+
+<div class="info-card">
+
+<span>
+    Ranking Method
+</span>
+
+<strong>
+    Highest → Lowest
+</strong>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CONTROLS ================= -->
+
+<div class="controls">
+
+<button
+    class="btn primary"
+    id="analyzeButton"
+>
+    Analyze All Images
+</button>
+
+<button
+    class="btn secondary"
+    id="sortButton"
+>
+    ↕ Sort by ICI
+</button>
+
+<button
+    class="btn danger"
+    id="clearButton"
+>
+    Clear All
+</button>
+
+</div>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="section">
+
+<div class="section-header">
+
+<h3>
+    Analysis Overview
+</h3>
+
+<p>
+    Current Image Complexity Index statistics
+</p>
+
+</div>
+
+
+<div class="stats">
+
+<div class="stat">
+
+<div class="icon">
+    ▣
+</div>
+
+<span>
+    Total Images
+</span>
+
+<h3 id="totalImages">
+    0
+</h3>
+
+</div>
+
+
+<div class="stat">
+
+<div class="icon">
+    ▲
+</div>
+
+<span>
+    Highest ICI
+</span>
+
+<h3 id="highestICI">
+    —
+</h3>
+
+</div>
+
+
+<div class="stat">
+
+<div class="icon">
+    ▼
+</div>
+
+<span>
+    Lowest ICI
+</span>
+
+<h3 id="lowestICI">
+    —
+</h3>
+
+</div>
+
+
+<div class="stat">
+
+<div class="icon">
+    ◆
+</div>
+
+<span>
+    Average ICI
+</span>
+
+<h3 id="averageICI">
+    —
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= IMAGE COLLECTION ================= -->
+
+<section class="section">
+
+<div class="section-header">
+
+<h3>
+    Image Collection
+</h3>
+
+<p>
+    Click an image to view detailed complexity analysis.
+</p>
+
+</div>
+
+
+<div
+    class="image-grid"
+    id="imageGrid"
+>
+
+<div class="empty">
+
+<div class="empty-icon">
+    ◇
+</div>
+
+<h3>
+    No Images Uploaded
+</h3>
+
+<p>
+    Upload images to begin automatic ICI analysis.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= DETAIL ANALYSIS ================= -->
+
+<section class="section">
+
+<div class="section-header">
+
+<h3>
+    Detailed Complexity Analysis
+</h3>
+
+<p>
+    Visual features extracted from the selected image.
+</p>
+
+</div>
+
+
+<div class="analysis-grid">
+
+<!-- SELECTED IMAGE -->
+
+<div class="panel">
+
+<h3>
+    Selected Image
+</h3>
+
+<div
+    class="selected-image"
+    id="selectedImage"
+>
+
+<span style="color:#64748b;">
+    Select an image
+</span>
+
+</div>
+
+<div
+    class="selected-name"
+    id="selectedName"
+>
+    No image selected
+</div>
+
+<div
+    class="selected-description"
+    id="selectedDescription"
+>
+    Select an analyzed image to view its features.
+</div>
+
+</div>
+
+
+<!-- FEATURES -->
+
+<div class="panel">
+
+<div class="ici-center">
+
+<div
+    class="circle"
+    id="iciCircle"
+>
+
+<div class="circle-content">
+
+<div
+    class="circle-score"
+    id="selectedICI"
+>
+    0
+</div>
+
+<div class="circle-label">
+    ICI SCORE
+</div>
+
+</div>
+
+</div>
+
+
+<div
+    class="selected-level"
+    id="selectedLevel"
+>
+    No Analysis
+</div>
+
+</div>
+
+
+<!-- ENTROPY -->
+
+<div class="feature">
+
+<div class="feature-head">
+
+<span>
+    Entropy
+</span>
+
+<span id="entropyValue">
+    0%
+</span>
+
+</div>
+
+<div class="track">
+
+<div
+    class="bar"
+    id="entropyBar"
+></div>
+
+</div>
+
+</div>
+
+
+<!-- EDGE -->
+
+<div class="feature">
+
+<div class="feature-head">
+
+<span>
+    Edge Density
+</span>
+
+<span id="edgeValue">
+    0%
+</span>
+
+</div>
+
+<div class="track">
+
+<div
+    class="bar"
+    id="edgeBar"
+></div>
+
+</div>
+
+</div>
+
+
+<!-- TEXTURE -->
+
+<div class="feature">
+
+<div class="feature-head">
+
+<span>
+    Texture Complexity
+</span>
+
+<span id="textureValue">
+    0%
+</span>
+
+</div>
+
+<div class="track">
+
+<div
+    class="bar"
+    id="textureBar"
+></div>
+
+</div>
+
+</div>
+
+
+<!-- CONTOUR -->
+
+<div class="feature">
+
+<div class="feature-head">
+
+<span>
+    Contour Complexity
+</span>
+
+<span id="contourValue">
+    0%
+</span>
+
+</div>
+
+<div class="track">
+
+<div
+    class="bar"
+    id="contourBar"
+></div>
+
+</div>
+
+</div>
+
+
+<!-- COLOR -->
+
+<div class="feature">
+
+<div class="feature-head">
+
+<span>
+    Color Diversity
+</span>
+
+<span id="colorValue">
+    0%
+</span>
+
+</div>
+
+<div class="track">
+
+<div
+    class="bar"
+    id="colorBar"
+></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= RANKING ================= -->
+
+<section class="section">
+
+<div class="section-header">
+
+<h3>
+    Complexity Ranking
+</h3>
+
+<p>
+    Most visually complex image → least visually complex image
+</p>
+
+</div>
+
+
+<div class="panel">
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+    Rank
+</th>
+
+<th>
+    Image
+</th>
+
+<th>
+    Entropy
+</th>
+
+<th>
+    Edge
+</th>
+
+<th>
+    Texture
+</th>
+
+<th>
+    Contour
+</th>
+
+<th>
+    Color
+</th>
+
+<th>
+    ICI
+</th>
+
+<th>
+    Level
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="rankingBody">
+
+<tr>
+
+<td
+    colspan="9"
+    style="
+        text-align:center;
+        color:#64748b;
+    "
+>
+    Upload images to generate ranking.
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CHART ================= -->
+
+<section class="section">
+
+<div class="section-header">
+
+<h3>
+    ICI Comparison
+</h3>
+
+<p>
+    Graphical comparison of image complexity scores
+</p>
+
+</div>
+
+
+<div class="panel">
+
+<div
+    class="chart"
+    id="chart"
+>
+
+<div
+    style="
+        margin:auto;
+        color:#64748b;
+    "
+>
+    Chart will appear after analysis.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+<strong>
+    IMAGE COMPLEXITY INDEX GENERATOR
+</strong>
+
+<br>
+
+Digital Image Complexity Assessment • Computer Vision
+
+</footer>
+
+
+<script>
+
+/* ============================================================
+   DATA
+============================================================ */
+
+let images = [];
+
+let selectedId = null;
+
+
+/* ============================================================
+   DOM
+============================================================ */
+
+const fileInput =
+    document.getElementById("fileInput");
+
+const dropZone =
+    document.getElementById("dropZone");
+
+const imageGrid =
+    document.getElementById("imageGrid");
+
+const analyzeButton =
+    document.getElementById("analyzeButton");
+
+const sortButton =
+    document.getElementById("sortButton");
+
+const clearButton =
+    document.getElementById("clearButton");
+
+
+/* ============================================================
+   FILE INPUT
+============================================================ */
+
+fileInput.addEventListener(
+    "change",
+    function(){
+
+        addFiles(
+            Array.from(this.files)
+        );
+
+        this.value = "";
+
+    }
+);
+
+
+/* ============================================================
+   DRAG DROP
+============================================================ */
+
+dropZone.addEventListener(
+    "dragover",
+    function(event){
+
+        event.preventDefault();
+
+        dropZone.classList.add("drag");
+
+    }
+);
+
+
+dropZone.addEventListener(
+    "dragleave",
+    function(){
+
+        dropZone.classList.remove("drag");
+
+    }
+);
+
+
+dropZone.addEventListener(
+    "drop",
+    function(event){
+
+        event.preventDefault();
+
+        dropZone.classList.remove("drag");
+
+        addFiles(
+            Array.from(
+                event.dataTransfer.files
+            )
+        );
+
+    }
+);
+
+
+/* ============================================================
+   ADD FILES
+============================================================ */
+
+function addFiles(files){
+
+    const validFiles =
+        files.filter(
+            file =>
+            file.type.startsWith("image/")
+        );
+
+
+    if(validFiles.length === 0){
+
+        alert(
+            "Please select valid image files."
+        );
+
+        return;
+
+    }
+
+
+    validFiles.forEach(
+        file => {
+
+            const duplicate =
+                images.some(
+                    item =>
+                    item.name === file.name &&
+                    item.size === file.size
+                );
+
+
+            if(duplicate){
+                return;
+            }
+
+
+            const item = {
+
+                id:
+                    crypto.randomUUID
+                    ? crypto.randomUUID()
+                    :
+                    String(
+                        Date.now() +
+                        Math.random()
+                    ),
+
+                file:file,
+
+                name:file.name,
+
+                size:file.size,
+
+                url:
+                    URL.createObjectURL(
+                        file
+                    ),
+
+                status:"pending",
+
+                entropy:0,
+
+                edge:0,
+
+                texture:0,
+
+                contour:0,
+
+                color:0,
+
+                ici:0,
+
+                level:"Pending"
+
+            };
+
+
+            images.push(item);
+
+        }
+    );
+
+
+    renderAll();
+
+    /*
+       IMPORTANT FIX:
+       Start analysis automatically.
+    */
+
+    analyzePendingImages();
+
+}
+
+
+/* ============================================================
+   AUTOMATIC ANALYSIS
+============================================================ */
+
+async function analyzePendingImages(){
+
+    const pending =
+        images.filter(
+            item =>
+            item.status === "pending"
+        );
+
+
+    if(pending.length === 0){
+        return;
+    }
+
+
+    document.getElementById(
+        "analysisStatus"
+    ).innerText =
+        "Analyzing...";
+
+
+    for(
+        const item of pending
+    ){
+
+        try{
+
+            item.status =
+                "analyzing";
+
+            renderAll();
+
+
+            await analyzeSingleImage(
+                item
+            );
+
+
+            item.status =
+                "complete";
+
+
+        }
+        catch(error){
+
+            console.error(
+                "Image analysis error:",
+                error
+            );
+
+
+            item.status =
+                "error";
+
+            item.level =
+                "Error";
+
+        }
+
+
+        renderAll();
+
+
+        /*
+           Give browser a moment to update
+           the interface between images.
+        */
+
+        await delay(20);
+
+    }
+
+
+    sortImages();
+
+
+    document.getElementById(
+        "analysisStatus"
+    ).innerText =
+        "Complete";
+
+}
+
+
+/* ============================================================
+   ANALYZE SINGLE IMAGE
+============================================================ */
+
+function analyzeSingleImage(item){
+
+    return new Promise(
+        function(resolve,reject){
+
+            const img =
+                new Image();
+
+
+            let finished = false;
+
+
+            const timeout =
+                setTimeout(
+                    function(){
+
+                        if(!finished){
+
+                            finished = true;
+
+                            reject(
+                                new Error(
+                                    "Image processing timeout"
+                                )
+                            );
+
+                        }
+
+                    },
+                    15000
+                );
+
+
+            img.onload =
+                function(){
+
+                    if(finished){
+                        return;
+                    }
+
+
+                    try{
+
+                        /*
+                           Limit image size.
+                           This prevents huge images from
+                           freezing the browser.
+                        */
+
+                        const MAX =
+                            450;
+
+
+                        let width =
+                            img.naturalWidth;
+
+                        let height =
+                            img.naturalHeight;
+
+
+                        if(
+                            !width ||
+                            !height
+                        ){
+
+                            throw new Error(
+                                "Invalid image dimensions"
+                            );
+
+                        }
+
+
+                        const scale =
+                            Math.min(
+                                1,
+                                MAX /
+                                Math.max(
+                                    width,
+                                    height
+                                )
+                            );
+
+
+                        width =
+                            Math.max(
+                                1,
+                                Math.floor(
+                                    width*scale
+                                )
+                            );
+
+
+                        height =
+                            Math.max(
+                                1,
+                                Math.floor(
+                                    height*scale
+                                )
+                            );
+
+
+                        const canvas =
+                            document.createElement(
+                                "canvas"
+                            );
+
+
+                        canvas.width =
+                            width;
+
+                        canvas.height =
+                            height;
+
+
+                        const ctx =
+                            canvas.getContext(
+                                "2d",
+                                {
+                                    willReadFrequently:true
+                                }
+                            );
+
+
+                        ctx.drawImage(
+                            img,
+                            0,
+                            0,
+                            width,
+                            height
+                        );
+
+
+                        const data =
+                            ctx.getImageData(
+                                0,
+                                0,
+                                width,
+                                height
+                            ).data;
+
+
+                        const gray =
+                            grayscale(
+                                data
+                            );
+
+
+                        item.entropy =
+                            entropy(
+                                gray
+                            );
+
+
+                        item.edge =
+                            edgeDensity(
+                                gray,
+                                width,
+                                height
+                            );
+
+
+                        item.texture =
+                            textureComplexity(
+                                gray,
+                                width,
+                                height
+                            );
+
+
+                        item.contour =
+                            contourComplexity(
+                                gray,
+                                width,
+                                height
+                            );
+
+
+                        item.color =
+                            colorDiversity(
+                                data
+                            );
+
+
+                        item.ici =
+                            calculateICI(
+                                item
+                            );
+
+
+                        item.level =
+                            complexityLevel(
+                                item.ici
+                            );
+
+
+                        clearTimeout(
+                            timeout
+                        );
+
+
+                        finished = true;
+
+                        resolve();
+
+                    }
+                    catch(error){
+
+                        clearTimeout(
+                            timeout
+                        );
+
+
+                        finished = true;
+
+                        reject(error);
+
+                    }
+
+                };
+
+
+            img.onerror =
+                function(){
+
+                    clearTimeout(
+                        timeout
+                    );
+
+
+                    if(!finished){
+
+                        finished = true;
+
+                        reject(
+                            new Error(
+                                "Unable to load image"
+                            )
+                        );
+
+                    }
+
+                };
+
+
+            img.src =
+                item.url;
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   GRAYSCALE
+============================================================ */
+
+function grayscale(data){
+
+    const result =
+        new Float32Array(
+            data.length / 4
+        );
+
+
+    let p = 0;
+
+
+    for(
+        let i=0;
+        i<data.length;
+        i+=4
+    ){
+
+        result[p++] =
+            0.299*data[i] +
+            0.587*data[i+1] +
+            0.114*data[i+2];
+
+    }
+
+
+    return result;
+
+}
+
+
+/* ============================================================
+   ENTROPY
+============================================================ */
+
+function entropy(gray){
+
+    const histogram =
+        new Uint32Array(256);
+
+
+    for(
+        let i=0;
+        i<gray.length;
+        i++
+    ){
+
+        const value =
+            Math.max(
+                0,
+                Math.min(
+                    255,
+                    Math.round(
+                        gray[i]
+                    )
+                )
+            );
+
+
+        histogram[value]++;
+
+    }
+
+
+    let result = 0;
+
+
+    for(
+        let i=0;
+        i<256;
+        i++
+    ){
+
+        if(
+            histogram[i] === 0
+        ){
+            continue;
+        }
+
+
+        const probability =
+            histogram[i] /
+            gray.length;
+
+
+        result -=
+            probability *
+            Math.log2(
+                probability
+            );
+
+    }
+
+
+    return clamp(
+        result / 8 * 100
+    );
+
+}
+
+
+/* ============================================================
+   EDGE DENSITY
+============================================================ */
+
+function edgeDensity(
+    gray,
+    width,
+    height
+){
+
+    if(
+        width < 3 ||
+        height < 3
+    ){
+        return 0;
+    }
+
+
+    let edges = 0;
+
+    let total = 0;
+
+
+    for(
+        let y=1;
+        y<height-1;
+        y++
+    ){
+
+        for(
+            let x=1;
+            x<width-1;
+            x++
+        ){
+
+            const i =
+                y*width+x;
+
+
+            const gx =
+
+                -gray[i-width-1]
+                -2*gray[i-1]
+                -gray[i+width-1]
+
+                +
+
+                gray[i-width+1]
+                +2*gray[i+1]
+                +gray[i+width+1];
+
+
+            const gy =
+
+                -gray[i-width-1]
+                -2*gray[i-width]
+                -gray[i-width+1]
+
+                +
+
+                gray[i+width-1]
+                +2*gray[i+width]
+                +gray[i+width+1];
+
+
+            const magnitude =
+                Math.sqrt(
+                    gx*gx +
+                    gy*gy
+                );
+
+
+            if(
+                magnitude > 100
+            ){
+
+                edges++;
+
+            }
+
+
+            total++;
+
+        }
+
+    }
+
+
+    return clamp(
+        edges /
+        total *
+        200
+    );
+
+}
+
+
+/* ============================================================
+   TEXTURE COMPLEXITY
+============================================================ */
+
+function textureComplexity(
+    gray,
+    width,
+    height
+){
+
+    let sum = 0;
+
+    let count = 0;
+
+
+    for(
+        let y=0;
+        y<height-1;
+        y+=2
+    ){
+
+        for(
+            let x=0;
+            x<width-1;
+            x+=2
+        ){
+
+            const i =
+                y*width+x;
+
+
+            const a =
+                Math.abs(
+                    gray[i] -
+                    gray[i+1]
+                );
+
+
+            const b =
+                Math.abs(
+                    gray[i] -
+                    gray[i+width]
+                );
+
+
+            sum +=
+                a+b;
+
+
+            count += 2;
+
+        }
+
+    }
+
+
+    const average =
+        sum /
+        Math.max(
+            1,
+            count
+        );
+
+
+    return clamp(
+        average /
+        128 *
+        100
+    );
+
+}
+
+
+/* ============================================================
+   CONTOUR COMPLEXITY
+============================================================ */
+
+function contourComplexity(
+    gray,
+    width,
+    height
+){
+
+    let transitions = 0;
+
+    let comparisons = 0;
+
+
+    for(
+        let y=1;
+        y<height-1;
+        y+=3
+    ){
+
+        for(
+            let x=1;
+            x<width-1;
+            x+=3
+        ){
+
+            const i =
+                y*width+x;
+
+
+            const center =
+                gray[i];
+
+
+            const neighbours = [
+
+                gray[i-1],
+                gray[i+1],
+                gray[i-width],
+                gray[i+width]
+
+            ];
+
+
+            for(
+                const value
+                of neighbours
+            ){
+
+                if(
+                    Math.abs(
+                        center-value
+                    ) > 35
+                ){
+
+                    transitions++;
+
+                }
+
+
+                comparisons++;
+
+            }
+
+        }
+
+    }
+
+
+    return clamp(
+        transitions /
+        Math.max(
+            1,
+            comparisons
+        ) *
+        100
+    );
+
+}
+
+
+/* ============================================================
+   COLOR DIVERSITY
+============================================================ */
+
+function colorDiversity(data){
+
+    const colors =
+        new Set();
+
+
+    /*
+       Sample every 20th pixel.
+       This is much faster than checking
+       every single pixel.
+    */
+
+    for(
+        let i=0;
+        i<data.length;
+        i+=80
+    ){
+
+        const r =
+            Math.floor(
+                data[i]/32
+            );
+
+        const g =
+            Math.floor(
+                data[i+1]/32
+            );
+
+        const b =
+            Math.floor(
+                data[i+2]/32
+            );
+
+
+        colors.add(
+            r+"-"+g+"-"+b
+        );
+
+    }
+
+
+    return clamp(
+        colors.size /
+        120 *
+        100
+    );
+
+}
+
+
+/* ============================================================
+   ICI
+============================================================ */
+
+function calculateICI(item){
+
+    /*
+       Proposed ICI model
+
+       Edge Density        = 30%
+       Entropy             = 25%
+       Texture Complexity  = 20%
+       Contour Complexity  = 15%
+       Color Diversity     = 10%
+    */
+
+
+    const score =
+
+        item.edge * 0.30 +
+
+        item.entropy * 0.25 +
+
+        item.texture * 0.20 +
+
+        item.contour * 0.15 +
+
+        item.color * 0.10;
+
+
+    return clamp(score);
+
+}
+
+
+/* ============================================================
+   LEVEL
+============================================================ */
+
+function complexityLevel(score){
+
+    if(score < 30){
+
+        return "Low";
+
+    }
+
+
+    if(score < 60){
+
+        return "Medium";
+
+    }
+
+
+    return "High";
+
+}
+
+
+/* ============================================================
+   CLAMP
+============================================================ */
+
+function clamp(value){
+
+    if(!Number.isFinite(value)){
+        return 0;
+    }
+
+
+    return Math.max(
+        0,
+        Math.min(
+            100,
+            value
+        )
+    );
+
+}
+
+
+/* ============================================================
+   DELAY
+============================================================ */
+
+function delay(ms){
+
+    return new Promise(
+        resolve =>
+        setTimeout(
+            resolve,
+            ms
+        )
+    );
+
+}
+
+
+/* ============================================================
+   SORT
+============================================================ */
+
+function sortImages(){
+
+    images.sort(
+        (a,b) =>
+        b.ici-a.ici
+    );
+
+
+    renderAll();
+
+}
+
+
+/* ============================================================
+   REMOVE
+============================================================ */
+
+function removeImage(id){
+
+    const index =
+        images.findIndex(
+            item =>
+            item.id === id
+        );
+
+
+    if(index === -1){
+        return;
+    }
+
+
+    URL.revokeObjectURL(
+        images[index].url
+    );
+
+
+    images.splice(
+        index,
+        1
+    );
+
+
+    if(
+        selectedId === id
+    ){
+
+        selectedId =
+            null;
+
+        clearSelected();
+
+    }
+
+
+    renderAll();
+
+}
+
+
+/* ============================================================
+   CLEAR
+============================================================ */
+
+function clearAll(){
+
+    images.forEach(
+        item =>
+        URL.revokeObjectURL(
+            item.url
+        )
+    );
+
+
+    images = [];
+
+    selectedId = null;
+
+
+    clearSelected();
+
+
+    document.getElementById(
+        "analysisStatus"
+    ).innerText =
+        "Ready";
+
+
+    renderAll();
+
+}
+
+
+/* ============================================================
+   RENDER EVERYTHING
+============================================================ */
+
+function renderAll(){
+
+    document.getElementById(
+        "imageCount"
+    ).innerText =
+        images.length;
+
+
+    document.getElementById(
+        "totalImages"
+    ).innerText =
+        images.length;
+
+
+    renderImages();
+
+    renderStats();
+
+    renderRanking();
+
+    renderChart();
+
+
+    if(selectedId){
+
+        updateSelected();
+
+    }
+
+}
+
+
+/* ============================================================
+   IMAGE CARDS
+============================================================ */
+
+function renderImages(){
+
+    if(images.length === 0){
+
+        imageGrid.innerHTML = `
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                ◇
+            </div>
+
+            <h3>
+                No Images Uploaded
+            </h3>
+
+            <p>
+                Upload images to begin automatic ICI analysis.
+            </p>
+
+        </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    imageGrid.innerHTML =
+        images.map(
+            (item,index) => {
+
+
+                let badgeClass =
+                    "pending";
+
+
+                let badgeText =
+                    "Pending";
+
+
+                if(
+                    item.status ===
+                    "analyzing"
+                ){
+
+                    badgeClass =
+                        "analyzing";
+
+                    badgeText =
+                        "Analyzing...";
+
+                }
+
+
+                if(
+                    item.status ===
+                    "complete"
+                ){
+
+                    badgeClass =
+                        item.level === "Low"
+                        ? "low"
+                        :
+                        item.level === "Medium"
+                        ? "medium"
+                        :
+                        "high";
+
+
+                    badgeText =
+                        item.level;
+
+                }
+
+
+                if(
+                    item.status ===
+                    "error"
+                ){
+
+                    badgeClass =
+                        "high";
+
+                    badgeText =
+                        "Error";
+
+                }
+
+
+                const rank =
+                    item.status ===
+                    "complete"
+                    ? "#"+(index+1)
+                    :
+                    "—";
+
+
+                return `
+
+                <div
+                    class="image-card"
+                    onclick="
+                        selectImage('${item.id}')
+                    "
+                >
+
+                    <div class="preview">
+
+                        <img
+                            src="${item.url}"
+                            alt="${safe(item.name)}"
+                        >
+
+                        <div class="rank">
+                            ${rank}
+                        </div>
+
+                        <button
+                            class="remove"
+                            onclick="
+                                event.stopPropagation();
+                                removeImage('${item.id}');
+                            "
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <div class="card-body">
+
+                        <div class="filename">
+                            ${safe(item.name)}
+                        </div>
+
+
+                        <div class="card-bottom">
+
+                            <div>
+
+                                <div class="ici-small">
+                                    ICI SCORE
+                                </div>
+
+                                <div class="ici">
+
+                                    ${
+                                        item.status ===
+                                        "complete"
+
+                                        ?
+
+                                        item.ici.toFixed(1)
+
+                                        :
+
+                                        "—"
+
+                                    }
+
+                                </div>
+
+                            </div>
+
+
+                            <span
+                                class="
+                                    badge
+                                    ${badgeClass}
+                                "
+                            >
+                                ${badgeText}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                `;
+
+            }
+        ).join("");
+
+}
+
+
+/* ============================================================
+   STATS
+============================================================ */
+
+function renderStats(){
+
+    const complete =
+        images.filter(
+            item =>
+            item.status ===
+            "complete"
+        );
+
+
+    if(complete.length === 0){
+
+        document.getElementById(
+            "highestICI"
+        ).innerText =
+            "—";
+
+
+        document.getElementById(
+            "lowestICI"
+        ).innerText =
+            "—";
+
+
+        document.getElementById(
+            "averageICI"
+        ).innerText =
+            "—";
+
+
+        return;
+
+    }
+
+
+    const scores =
+        complete.map(
+            item =>
+            item.ici
+        );
+
+
+    const max =
+        Math.max(...scores);
+
+
+    const min =
+        Math.min(...scores);
+
+
+    const avg =
+        scores.reduce(
+            (a,b) =>
+            a+b,
+            0
+        ) /
+        scores.length;
+
+
+    document.getElementById(
+        "highestICI"
+    ).innerText =
+        max.toFixed(1);
+
+
+    document.getElementById(
+        "lowestICI"
+    ).innerText =
+        min.toFixed(1);
+
+
+    document.getElementById(
+        "averageICI"
+    ).innerText =
+        avg.toFixed(1);
+
+}
+
+
+/* ============================================================
+   RANKING
+============================================================ */
+
+function renderRanking(){
+
+    const body =
+        document.getElementById(
+            "rankingBody"
+        );
+
+
+    const complete =
+        images.filter(
+            item =>
+            item.status ===
+            "complete"
+        );
+
+
+    if(complete.length === 0){
+
+        body.innerHTML = `
+
+        <tr>
+
+            <td
+                colspan="9"
+                style="
+                    text-align:center;
+                    color:#64748b;
+                "
+            >
+                Waiting for image analysis...
+            </td>
+
+        </tr>
+
+        `;
+
+        return;
+
+    }
+
+
+    body.innerHTML =
+        complete.map(
+            (item,index) => {
+
+                const cls =
+                    item.level === "Low"
+                    ? "low"
+                    :
+                    item.level === "Medium"
+                    ? "medium"
+                    :
+                    "high";
+
+
+                const medal =
+                    index === 0
+                    ? "🥇 "
+                    :
+                    index === 1
+                    ? "🥈 "
+                    :
+                    index === 2
+                    ? "🥉 "
+                    :
+                    "";
+
+
+                return `
+
+                <tr
+                    onclick="
+                        selectImage('${item.id}')
+                    "
+                    style="cursor:pointer"
+                >
+
+                    <td>
+                        <strong>
+                            ${medal}${index+1}
+                        </strong>
+                    </td>
+
+                    <td>
+                        ${safe(item.name)}
+                    </td>
+
+                    <td>
+                        ${item.entropy.toFixed(1)}%
+                    </td>
+
+                    <td>
+                        ${item.edge.toFixed(1)}%
+                    </td>
+
+                    <td>
+                        ${item.texture.toFixed(1)}%
+                    </td>
+
+                    <td>
+                        ${item.contour.toFixed(1)}%
+                    </td>
+
+                    <td>
+                        ${item.color.toFixed(1)}%
+                    </td>
+
+                    <td>
+                        <strong
+                            style="
+                                color:#67e8f9;
+                                font-size:16px;
+                            "
+                        >
+                            ${item.ici.toFixed(1)}
+                        </strong>
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="badge ${cls}"
+                        >
+                            ${item.level}
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                `;
+
+            }
+        ).join("");
+
+}
+
+
+/* ============================================================
+   SELECT IMAGE
+============================================================ */
+
+function selectImage(id){
+
+    selectedId =
+        id;
+
+    updateSelected();
+
+}
+
+
+/* ============================================================
+   UPDATE SELECTED
+============================================================ */
+
+function updateSelected(){
+
+    const item =
+        images.find(
+            x =>
+            x.id === selectedId
+        );
+
+
+    if(!item){
+
+        clearSelected();
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "selectedImage"
+    ).innerHTML = `
+
+        <img
+            src="${item.url}"
+            alt="${safe(item.name)}"
+        >
+
+    `;
+
+
+    document.getElementById(
+        "selectedName"
+    ).innerText =
+        item.name;
+
+
+    if(
+        item.status !==
+        "complete"
+    ){
+
+        document.getElementById(
+            "selectedDescription"
+        ).innerText =
+            item.status === "analyzing"
+            ? "Image is currently being analyzed..."
+            : "Waiting for analysis...";
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "selectedDescription"
+    ).innerText =
+        "Visual complexity analysis completed successfully.";
+
+
+    document.getElementById(
+        "selectedICI"
+    ).innerText =
+        item.ici.toFixed(1);
+
+
+    document.getElementById(
+        "selectedLevel"
+    ).innerText =
+        item.level +
+        " Complexity";
+
+
+    setFeature(
+        "entropy",
+        item.entropy
+    );
+
+
+    setFeature(
+        "edge",
+        item.edge
+    );
+
+
+    setFeature(
+        "texture",
+        item.texture
+    );
+
+
+    setFeature(
+        "contour",
+        item.contour
+    );
+
+
+    setFeature(
+        "color",
+        item.color
+    );
+
+
+    updateCircle(
+        item.ici
+    );
+
+}
+
+
+/* ============================================================
+   FEATURE
+============================================================ */
+
+function setFeature(
+    name,
+    value
+){
+
+    document.getElementById(
+        name+"Value"
+    ).innerText =
+        value.toFixed(1)+"%";
+
+
+    document.getElementById(
+        name+"Bar"
+    ).style.width =
+        value+"%";
+
+}
+
+
+/* ============================================================
+   CIRCLE
+============================================================ */
+
+function updateCircle(score){
+
+    const degree =
+        score*3.6;
+
+
+    document.getElementById(
+        "iciCircle"
+    ).style.background = `
+
+        conic-gradient(
+
+            #22d3ee 0deg,
+
+            #3b82f6 ${degree*.55}deg,
+
+            #8b5cf6 ${degree}deg,
+
+            #223650 ${degree}deg,
+
+            #223650 360deg
+
+        )
+
+    `;
+
+}
+
+
+/* ============================================================
+   CLEAR SELECTED
+============================================================ */
+
+function clearSelected(){
+
+    document.getElementById(
+        "selectedImage"
+    ).innerHTML = `
+
+        <span style="color:#64748b">
+            Select an image
+        </span>
+
+    `;
+
+
+    document.getElementById(
+        "selectedName"
+    ).innerText =
+        "No image selected";
+
+
+    document.getElementById(
+        "selectedDescription"
+    ).innerText =
+        "Select an analyzed image to view its features.";
+
+
+    document.getElementById(
+        "selectedICI"
+    ).innerText =
+        "0";
+
+
+    document.getElementById(
+        "selectedLevel"
+    ).innerText =
+        "No Analysis";
+
+
+    [
+        "entropy",
+        "edge",
+        "texture",
+        "contour",
+        "color"
+    ].forEach(
+        name => {
+
+            document.getElementById(
+                name+"Value"
+            ).innerText =
+                "0%";
+
+
+            document.getElementById(
+                name+"Bar"
+            ).style.width =
+                "0%";
+
+        }
+    );
+
+
+    updateCircle(0);
+
+}
+
+
+/* ============================================================
+   CHART
+============================================================ */
+
+function renderChart(){
+
+    const chart =
+        document.getElementById(
+            "chart"
+        );
+
+
+    const complete =
+        images.filter(
+            item =>
+            item.status ===
+            "complete"
+        );
+
+
+    if(complete.length === 0){
+
+        chart.innerHTML = `
+
+        <div
+            style="
+                margin:auto;
+                color:#64748b;
+            "
+        >
+            Chart will appear after analysis.
+        </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    chart.innerHTML =
+        complete.map(
+            item => {
+
+                const height =
+                    Math.max(
+                        4,
+                        item.ici*2.6
+                    );
+
+
+                return `
+
+                <div class="chart-item">
+
+                    <div class="chart-value">
+                        ${item.ici.toFixed(1)}
+                    </div>
+
+                    <div
+                        class="chart-bar"
+                        style="
+                            height:${height}px;
+                        "
+                    ></div>
+
+                    <div class="chart-name">
+                        ${safe(item.name)}
+                    </div>
+
+                </div>
+
+                `;
+
+            }
+        ).join("");
+
+}
+
+
+/* ============================================================
+   SAFE HTML
+============================================================ */
+
+function safe(value){
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+analyzeButton.addEventListener(
+    "click",
+    function(){
+
+        analyzePendingImages();
+
+    }
+);
+
+
+sortButton.addEventListener(
+    "click",
+    function(){
+
+        sortImages();
+
+    }
+);
+
+
+clearButton.addEventListener(
+    "click",
+    function(){
+
+        clearAll();
+
+    }
+);
+
+
+/* ============================================================
+   START
+============================================================ */
+
+renderAll();
+
+</script>
+
+</body>
+</html>
